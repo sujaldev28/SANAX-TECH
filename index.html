@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANAX TECH | WhatsApp API & Performance Ads Agency</title>
+    <meta name="description" content="Turn WhatsApp into your #1 sales channel. Sanaxtech helps businesses automate conversations and generate leads with Official WhatsApp API & High-Performance Ads.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sanax: {
+                            dark: '#0a0a0a',
+                            card: '#121212',
+                            border: '#1E1E1E',
+                            blue: '#1e40af', // Deep blue
+                            purple: '#7e22ce', // Tech purple
+                            green: '#22c55e', // WhatsApp green
+                            red: '#ef4444', // For Pain points
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #4ade80, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(34, 197, 94, 0.15);
+        }
+
+        .flow-arrow {
+            position: relative;
+        }
+        .flow-arrow::after {
+            content: '→';
+            font-size: 1.5rem;
+            color: #4ade80;
+            display: block;
+            margin: 0.5rem 0;
+        }
+        @media (min-width: 768px) {
+            .flow-arrow::after {
+                content: '→';
+                position: absolute;
+                top: 50%;
+                right: -20px;
+                transform: translateY(-50%);
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-sanax-dark text-gray-200 font-sans antialiased selection:bg-green-500 selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Section -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <!-- Image Logo with White Pill Background -->
+                        <div class="bg-white rounded-lg px-3 py-1.5 flex items-center shadow-lg shadow-blue-900/20" id="logo-container">
+                            <img src="SANAX TECH (Transparent).png" alt="Sanax Tech Logo" class="h-8 md:h-10 w-auto object-contain" onerror="document.getElementById('logo-container').style.display='none'; document.getElementById('text-logo').style.display='flex';">
+                        </div>
+                        
+                        <!-- Text Logo Fallback -->
+                        <div id="text-logo" class="hidden flex-col leading-none select-none" style="font-family: 'Inter', sans-serif;">
+                            <div class="flex items-baseline text-2xl font-bold tracking-widest">
+                                <span class="text-blue-500">SAN</span>
+                                <span class="bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-transparent">A</span>
+                                <span class="text-blue-500">X</span>
+                            </div>
+                            <span class="text-[0.6rem] tracking-[0.3em] text-gray-400 uppercase text-right mt-1">Tech</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-sm font-medium hover:text-white transition-colors">Home</a>
+                    <a href="#combo" class="text-sm font-medium hover:text-green-400 transition-colors">Strategy</a>
+                    <a href="#services" class="text-sm font-medium hover:text-white transition-colors">Services</a>
+                    <a href="#pricing" class="text-sm font-medium hover:text-white transition-colors">Pricing</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-500 hover:to-blue-500 text-white text-sm font-bold shadow-lg transition-all transform hover:scale-105">
+                        Get WhatsApp API
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sanax-card border-t border-sanax-border">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md">Home</a>
+                <a href="#combo" class="block px-3 py-3 text-base font-medium text-green-400 hover:bg-white/5 rounded-md">Our Strategy</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md">Services</a>
+                <a href="#pricing" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md">Pricing</a>
+                <a href="#contact" class="block w-full text-center mt-4 px-5 py-3 rounded-lg bg-green-600 text-white font-bold">Book Free Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Glows -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-green-600/10 rounded-full blur-[128px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[128px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm mb-8 animate-fade-in-up">
+                <span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-gray-300">Official Meta Partner Solutions</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+                Turn WhatsApp Into Your <br class="hidden md:block" />
+                <span class="gradient-text">#1 Sales & Support Channel</span>
+            </h1>
+            
+            <p class="mt-4 text-xl text-gray-400 max-w-3xl mx-auto mb-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+                Automate customer conversations, increase response rates, and generate more sales using <strong>Official WhatsApp Business API</strong> combined with <strong>High-Performance Ads</strong>.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                <a href="#contact" class="px-8 py-4 rounded-lg bg-green-600 hover:bg-green-500 text-white font-bold text-lg transition-all shadow-lg shadow-green-900/30 flex items-center justify-center gap-2">
+                    Get WhatsApp API <i class="ph ph-whatsapp-logo text-xl"></i>
+                </a>
+                <a href="#contact" class="px-8 py-4 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20 text-white font-bold text-lg transition-all flex items-center justify-center gap-2">
+                    Book Free Demo <i class="ph ph-calendar-check text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="border-y border-white/5 bg-white/5 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-wrap justify-center md:justify-between gap-6 text-sm md:text-base text-gray-400 font-medium">
+                <span class="flex items-center gap-2"><i class="ph ph-seal-check text-green-500"></i> Official Meta Partner</span>
+                <span class="flex items-center gap-2"><i class="ph ph-check-circle text-blue-500"></i> 90%+ Open Rates</span>
+                <span class="flex items-center gap-2"><i class="ph ph-shield-check text-purple-500"></i> Secure & Scalable</span>
+                <span class="flex items-center gap-2"><i class="ph ph-flag text-orange-500"></i> Built for Indian Business</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEM & SOLUTION SECTION -->
+    <section class="py-20 bg-sanax-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Problem Side -->
+                <div class="bg-red-900/10 border border-red-900/30 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-red-400 mb-6 flex items-center gap-2">
+                        <i class="ph ph-warning-circle"></i> Are You Facing These Issues?
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-x-circle text-red-500 mt-1 text-xl"></i>
+                            <span>Leads not responding after seeing your ads</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-x-circle text-red-500 mt-1 text-xl"></i>
+                            <span>Manual replies wasting your team's time</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-x-circle text-red-500 mt-1 text-xl"></i>
+                            <span>Low conversion rates from cold traffic</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-x-circle text-red-500 mt-1 text-xl"></i>
+                            <span>Missed sales opportunities due to slow follow-ups</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution Side -->
+                <div class="bg-green-900/10 border border-green-900/30 rounded-2xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-[40px]"></div>
+                    <h3 class="text-2xl font-bold text-green-400 mb-6 flex items-center gap-2">
+                        <i class="ph ph-check-circle"></i> Why WhatsApp API Works
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-check-square text-green-500 mt-1 text-xl"></i>
+                            <span><strong>90%+ Open Rates:</strong> People actually read WhatsApp.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-check-square text-green-500 mt-1 text-xl"></i>
+                            <span><strong>Instant Delivery:</strong> Automated messages land instantly.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-check-square text-green-500 mt-1 text-xl"></i>
+                            <span><strong>Automated Follow-ups:</strong> Never miss a lead again.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <i class="ph ph-check-square text-green-500 mt-1 text-xl"></i>
+                            <span><strong>Perfect Synergy:</strong> Works perfectly with Facebook Ads.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE BIG DIFFERENTIATOR: ADS + WHATSAPP COMBO -->
+    <section id="combo" class="py-20 bg-gray-900/50 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-blue-500 font-bold tracking-wider uppercase text-sm mb-2 block">Our Secret Sauce</span>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">Why Combine Ads with WhatsApp?</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16">We don’t just run ads — we convert leads on WhatsApp. This is the flow that changes everything.</p>
+
+            <!-- Flow Visual -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0 mb-16">
+                <!-- Step 1 -->
+                <div class="bg-sanax-card border border-blue-900/50 p-6 rounded-xl w-64 flow-arrow md:mr-12">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ph ph-megaphone text-2xl text-white"></i>
+                    </div>
+                    <h4 class="font-bold text-lg">Facebook Ad</h4>
+                    <p class="text-sm text-gray-400">User clicks "Send Message"</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-sanax-card border border-green-900/50 p-6 rounded-xl w-64 flow-arrow md:mr-12">
+                    <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ph ph-whatsapp-logo text-2xl text-white"></i>
+                    </div>
+                    <h4 class="font-bold text-lg">WhatsApp API</h4>
+                    <p class="text-sm text-gray-400">Chat opens instantly</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-sanax-card border border-purple-900/50 p-6 rounded-xl w-64 flow-arrow md:mr-12">
+                    <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ph ph-robot text-2xl text-white"></i>
+                    </div>
+                    <h4 class="font-bold text-lg">Automation</h4>
+                    <p class="text-sm text-gray-400">Bot qualifies lead & replies</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-sanax-card border border-yellow-900/50 p-6 rounded-xl w-64 shadow-[0_0_30px_-5px_rgba(234,179,8,0.3)] border-yellow-500/50">
+                    <div class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ph ph-currency-inr text-2xl text-black"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-yellow-500">Sale / Lead</h4>
+                    <p class="text-sm text-gray-400">High intent conversion</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                <div class="p-4 bg-white/5 rounded-lg">
+                    <i class="ph ph-trend-up text-green-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-xl">Increase Conversions</h4>
+                </div>
+                <div class="p-4 bg-white/5 rounded-lg">
+                    <i class="ph ph-trend-down text-blue-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-xl">Lower Cost Per Lead</h4>
+                </div>
+                <div class="p-4 bg-white/5 rounded-lg">
+                    <i class="ph ph-chat-teardrop-text text-purple-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-xl">Build Customer Trust</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE DO / USE CASES -->
+    <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">The Complete Growth Stack</h2>
+                <p class="text-gray-400">Everything you need to scale in one place.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Left: What You Get -->
+                <div class="bg-sanax-card border border-sanax-border p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-white">With Sanaxtech, You Get:</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-check-circle text-blue-500 text-xl"></i>
+                            <span class="text-gray-300">Official WhatsApp API onboarding</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-check-circle text-blue-500 text-xl"></i>
+                            <span class="text-gray-300">Automated chatbot & workflow setup</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-check-circle text-blue-500 text-xl"></i>
+                            <span class="text-gray-300">High-Performance Ads (Meta & Google)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-check-circle text-blue-500 text-xl"></i>
+                            <span class="text-gray-300">CRM & Website Integration</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-check-circle text-blue-500 text-xl"></i>
+                            <span class="text-gray-300">Campaign setup & continuous support</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8">
+                         <a href="#contact" class="text-blue-400 font-semibold hover:text-blue-300 flex items-center gap-1">View Advertising Services <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right: Use Cases -->
+                <div class="bg-sanax-card border border-sanax-border p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-white">How Businesses Use It:</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-green-900/30 flex items-center justify-center shrink-0">
+                                <i class="ph ph-users text-green-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-200">Lead Follow-ups</h4>
+                                <p class="text-sm text-gray-400">Instant contact for leads from Facebook/Google Ads.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-900/30 flex items-center justify-center shrink-0">
+                                <i class="ph ph-headset text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-200">Customer Support</h4>
+                                <p class="text-sm text-gray-400">Automate FAQs and basic queries 24/7.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-900/30 flex items-center justify-center shrink-0">
+                                <i class="ph ph-bell text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-200">Broadcasts & Orders</h4>
+                                <p class="text-sm text-gray-400">Send promotional blasts and order updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY SANAXTECH -->
+    <section class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-10">Why Choose Sanaxtech?</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div class="p-4 bg-sanax-card rounded-xl border border-white/5">
+                    <i class="ph ph-star text-yellow-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-sm">WhatsApp + Ads Specialists</h4>
+                </div>
+                <div class="p-4 bg-sanax-card rounded-xl border border-white/5">
+                    <i class="ph ph-chart-bar text-green-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-sm">ROI-Driven Strategies</h4>
+                </div>
+                <div class="p-4 bg-sanax-card rounded-xl border border-white/5">
+                    <i class="ph ph-wallet text-blue-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-sm">Affordable Pricing</h4>
+                </div>
+                <div class="p-4 bg-sanax-card rounded-xl border border-white/5">
+                    <i class="ph ph-lightning text-purple-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-sm">Fast Setup</h4>
+                </div>
+                <div class="p-4 bg-sanax-card rounded-xl border border-white/5">
+                    <i class="ph ph-flag-banner text-orange-500 text-3xl mb-2"></i>
+                    <h4 class="font-bold text-sm">Indian Business Focused</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-20 bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Transparent Pricing</h2>
+                <p class="text-gray-400">Choose the plan that fits your growth stage.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Starter -->
+                <div class="bg-sanax-card border border-sanax-border rounded-2xl p-8 hover:border-gray-500 transition duration-300">
+                    <h3 class="text-xl font-bold text-gray-300 mb-2">Starter</h3>
+                    <p class="text-3xl font-bold text-white mb-6">₹X,XXX <span class="text-sm font-normal text-gray-500">/mo</span></p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> WhatsApp API Setup</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Basic Automation</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Email Support</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 rounded-lg border border-gray-600 text-center hover:bg-white hover:text-black transition font-bold">Get Started</a>
+                </div>
+
+                <!-- Growth (Highlighted) -->
+                <div class="bg-sanax-card border border-green-500 rounded-2xl p-8 relative transform md:-translate-y-4 shadow-xl shadow-green-900/20">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-green-600 text-white px-3 py-1 text-xs font-bold uppercase rounded-full tracking-wider">Most Popular</div>
+                    <h3 class="text-xl font-bold text-green-400 mb-2">Growth</h3>
+                    <p class="text-3xl font-bold text-white mb-6">₹XX,XXX <span class="text-sm font-normal text-gray-500">/mo</span></p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> API + Advanced Chatbot</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Broadcast Campaigns</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Ads Integration</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Priority Support</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 rounded-lg bg-green-600 text-white text-center hover:bg-green-500 transition font-bold shadow-lg">Choose Growth</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="bg-sanax-card border border-sanax-border rounded-2xl p-8 hover:border-blue-500 transition duration-300">
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Premium</h3>
+                    <p class="text-3xl font-bold text-white mb-6">Custom</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Full Automation Suite</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Ads + CRM Integration</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Dedicated Account Manager</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-green-500"></i> Weekly Reporting</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 rounded-lg border border-blue-600 text-blue-500 text-center hover:bg-blue-600 hover:text-white transition font-bold">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-sanax-dark to-green-900/20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-sanax-card border border-sanax-border rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Glow Effect -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-green-500/10 rounded-full blur-[60px]"></div>
+
+                <div class="text-center mb-10 relative z-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Automate & Scale?</h2>
+                    <p class="text-gray-400">Stop missing leads. Start converting on WhatsApp.</p>
+                </div>
+
+                <form class="space-y-6 relative z-10" onsubmit="event.preventDefault(); alert('Thanks! Your details have been captured. We will contact you shortly.');">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                            <input type="text" class="w-full bg-black/30 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500 text-white placeholder-gray-600" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Phone</label>
+                            <input type="tel" class="w-full bg-black/30 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500 text-white placeholder-gray-600" placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Service Interested In</label>
+                        <select class="w-full bg-black/30 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500 text-white">
+                            <option>WhatsApp Business API</option>
+                            <option>Meta/Google Ads + API Combo</option>
+                            <option>Website Development</option>
+                            <option>Social Media Management</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                        <textarea rows="4" class="w-full bg-black/30 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500 text-white placeholder-gray-600" placeholder="Tell us about your business goals..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-500 hover:to-blue-500 text-white font-bold py-4 rounded-lg transition-all shadow-lg text-lg flex items-center justify-center gap-2">
+                        Get Free Strategy Call <i class="ph ph-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-gray-800 text-center flex flex-col md:flex-row justify-center gap-6 text-gray-400 relative z-10">
+                    <a href="mailto:contact@sanaxtech.com" class="hover:text-white flex items-center justify-center gap-2">
+                        <i class="ph ph-envelope"></i> contact@sanaxtech.com
+                    </a>
+                    <a href="https://wa.me/" class="hover:text-green-400 flex items-center justify-center gap-2">
+                        <i class="ph ph-whatsapp-logo"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                         <span class="text-xl font-bold tracking-widest text-white">SANAX<span class="text-blue-500">TECH</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        Turning conversations into conversions. Your partner for digital growth and automation.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Solutions</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#combo" class="hover:text-green-500 transition">WhatsApp + Ads Strategy</a></li>
+                        <li><a href="#services" class="hover:text-blue-500 transition">Performance Marketing</a></li>
+                        <li><a href="#services" class="hover:text-purple-500 transition">Web Development</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-600">
+                <p>&copy; 2024 Sanaxtech. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white"><i class="ph ph-instagram-logo text-lg"></i></a>
+                    <a href="#" class="hover:text-white"><i class="ph ph-facebook-logo text-lg"></i></a>
+                    <a href="#" class="hover:text-white"><i class="ph ph-linkedin-logo text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(10, 10, 10, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
